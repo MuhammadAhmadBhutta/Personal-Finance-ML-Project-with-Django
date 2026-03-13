@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Predict | CreditAI{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Credit Score Prediction</h2>
+
+<form method="post" class="card p-4 shadow-sm">
+    {% csrf_token %}
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <input type="number" name="age" class="form-control" placeholder="Age" required>
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="gender" class="form-control" placeholder="Gender">
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="education_level" class="form-control" placeholder="Education Level">
+        </div>
+
+        <div class="col-md-4">
+            <input type="text" name="employment_status" class="form-control" placeholder="Employment Status">
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="job_title" class="form-control" placeholder="Job Title">
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="region" class="form-control" placeholder="Region">
+        </div>
+
+        <div class="col-md-4">
+            <input type="number" step="0.01" name="monthly_income_usd" class="form-control" placeholder="Monthly Income">
+        </div>
+        <div class="col-md-4">
+            <input type="number" step="0.01" name="monthly_expenses_usd" class="form-control" placeholder="Monthly Expenses">
+        </div>
+        <div class="col-md-4">
+            <input type="number" step="0.01" name="savings_usd" class="form-control" placeholder="Savings">
+        </div>
+
+        <div class="col-md-4">
+            <input type="text" name="has_loan" class="form-control" placeholder="Has Loan (Yes/No)">
+        </div>
+        <div class="col-md-4">
+            <input type="text" name="loan_type" class="form-control" placeholder="Loan Type">
+        </div>
+        <div class="col-md-4">
+            <input type="number" step="0.01" name="loan_amount_usd" class="form-control" placeholder="Loan Amount">
+        </div>
+
+        <div class="col-md-6">
+            <input type="number" step="0.01" name="debt_to_income_ratio" class="form-control" placeholder="Debt to Income Ratio">
+        </div>
+        <div class="col-md-6">
+            <input type="number" step="0.01" name="savings_to_income_ratio" class="form-control" placeholder="Savings to Income Ratio">
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-success btn-lg">
+            Predict Credit Score
+        </button>
+    </div>
+</form>
+
+{% if prediction %}
+<div class="alert alert-success text-center mt-4">
+    <h4>Your Predicted Credit Score</h4>
+    <h1 class="fw-bold">{{ prediction }}</h1>
+</div>
+{% endif %}
+{% endblock %}

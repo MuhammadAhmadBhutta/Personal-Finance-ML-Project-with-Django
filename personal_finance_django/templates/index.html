@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | CreditAI{% endblock %}
+
+{% block content %}
+<h2 class="text-center mb-4">Why CreditAI?</h2>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">📊 High Accuracy</h5>
+                <p class="card-text">Random Forest model with R² score of 0.96</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">⚡ Fast Predictions</h5>
+                <p class="card-text">Optimized ML pipeline with instant results</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">🔐 Secure</h5>
+                <p class="card-text">No data stored. Privacy-first design.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
